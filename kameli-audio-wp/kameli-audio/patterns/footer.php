@@ -17,7 +17,7 @@
 <!-- /wp:image -->
 
 <!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size">Tapahtumatekniikkaa ja studiotuotantoa Uudellamaalla ja sen ulkopuolella.</p>
+<p class="has-small-font-size">Äänentoistoa tapahtumiin, laitevuokrausta ja studiotuotantoa Uudellamaalla ja sen ulkopuolella.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
@@ -33,6 +33,8 @@
 <li><a href="<?php echo kameli_audio_page_url( 'palvelut/yksityiset' ); ?>">Yksityiset</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="<?php echo kameli_audio_page_url( 'palvelut/artistit' ); ?>">Artistit</a></li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li><a href="<?php echo kameli_audio_page_url( 'palvelut/vuokraus' ); ?>">Laitevuokraus</a></li>
 <!-- /wp:list-item --><!-- wp:list-item -->
 <li><a href="<?php echo kameli_audio_page_url( 'blogi' ); ?>">Blogi</a></li>
 <!-- /wp:list-item --></ul>

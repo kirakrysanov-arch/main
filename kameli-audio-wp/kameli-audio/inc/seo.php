@@ -40,6 +40,38 @@ function kameli_audio_seo_defaults() {
 			'Äänitysstudio, miksaus ja keikkamiksaus | Kameli Audio',
 			'Äänitys omalla Oasis Studiollamme tai paikan päällä, miksaus ja masterointi sekä live-tuotannot: PA-treenit, kiertueiden valmistelu ja keikkamiksaus.',
 		),
+		'palvelut/vuokraus'   => array(
+			'Äänentoistolaitteiden vuokraus Uusimaa | Kameli Audio',
+			'Vuokraa PA-järjestelmä, mikseri ja mikrofonit tapahtumaan Uudellamaalla. Toimitus, asennus ja tarvittaessa ääniteknikko. Pyydä tarjous!',
+		),
+		'en'                  => array(
+			'Kameli Audio – Event Sound and Sound System Rental, Finland',
+			'Sound technicians, sound system rental and event sound in Helsinki, Uusimaa and across Finland, plus our own recording studio. Get a quote!',
+		),
+		'en/services'         => array(
+			'Services: Event Sound, Rental and Studio | Kameli Audio',
+			'Sound technicians for events and meetings, sound system rental and live and studio production for artists in Helsinki, Uusimaa and beyond.',
+		),
+		'en/services/corporate-events' => array(
+			'Sound Technician for Events and Meetings | Kameli Audio',
+			'A sound technician for your meeting, seminar, kick-off or company party in the Helsinki region – using the venue\'s equipment or ours.',
+		),
+		'en/services/private-events' => array(
+			'Sound for Weddings and Parties, Finland | Kameli Audio',
+			'Clear sound and microphones for weddings, birthdays and private parties in Helsinki and Uusimaa. Set up and taken down on your schedule.',
+		),
+		'en/services/artists' => array(
+			'Recording Studio, Mixing and Live Sound | Kameli Audio',
+			'Recording at our own Oasis Studio or on location, mixing and mastering, and live production: rehearsals, tour preparation and FOH mixing.',
+		),
+		'en/services/sound-system-rental' => array(
+			'Sound System Rental in Finland – PA, Mixers, Mics | Kameli Audio',
+			'Rent a PA system, mixer and microphones for your event in Helsinki and Uusimaa, Finland. Delivery, setup and a sound technician if needed.',
+		),
+		'en/contact'          => array(
+			'Contact Us and Get a Quote | Kameli Audio',
+			'Tell us about your event or project and we will get back to you. Juha Pöysä and Sakari Juntura – Helsinki, Uusimaa and beyond.',
+		),
 		'ota-yhteytta'        => array(
 			'Ota yhteyttä ja pyydä tarjous | Kameli Audio',
 			'Kerro tapahtumastasi tai projektistasi, niin palaamme asiaan. Juha Pöysä ja Sakari Juntura palvelevat koko Uudellamaalla ja sen ulkopuolella.',

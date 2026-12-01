@@ -291,6 +291,25 @@
 			"name": "footer",
 			"title": "Alatunniste",
 			"area": "footer"
+		},
+		{
+			"name": "header-en",
+			"title": "Header (English)",
+			"area": "header"
+		},
+		{
+			"name": "footer-en",
+			"title": "Footer (English)",
+			"area": "footer"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "page-en",
+			"title": "English page",
+			"postTypes": [
+				"page"
+			]
 		}
 	]
 }

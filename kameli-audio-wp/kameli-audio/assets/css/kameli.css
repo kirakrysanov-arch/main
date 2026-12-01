@@ -126,6 +126,52 @@ p {
 	background: var(--kameli-vihrea);
 	color: var(--kameli-hiili);
 }
+/* Keskikokoiset näytöt: valikko mahtuu yhdelle riville */
+@media (min-width: 600px) and (max-width: 1199px) {
+	.kameli-header__oikea {
+		gap: 0.9rem;
+	}
+	.kameli-header .wp-block-navigation {
+		--wp--style--block-gap: 0.95rem;
+		font-size: 0.92rem;
+	}
+	.kameli-header .wp-block-navigation .wp-block-navigation__container {
+		gap: 0.95rem;
+		flex-wrap: nowrap;
+	}
+	.kameli-header .kameli-nav-painike > .wp-block-navigation-item__content {
+		padding: 0.45rem 0.9rem;
+	}
+	.kameli-header__soita {
+		display: none;
+	}
+	.kameli-header__puhelin a {
+		padding: 0.35rem 0.75rem;
+	}
+	.kameli-header .wp-block-site-logo img {
+		width: 52px;
+	}
+}
+@media (min-width: 600px) and (max-width: 899px) {
+	.kameli-header__puhelin {
+		display: none;
+	}
+}
+@media (min-width: 600px) and (max-width: 759px) {
+	.kameli-header .wp-block-navigation {
+		font-size: 0.84rem;
+	}
+	.kameli-header .wp-block-navigation .wp-block-navigation__container {
+		gap: 0.7rem;
+	}
+	.kameli-header .kameli-nav-painike > .wp-block-navigation-item__content {
+		white-space: nowrap;
+		padding: 0.4rem 0.75rem;
+	}
+	.kameli-header .wp-block-site-logo img {
+		width: 44px;
+	}
+}
 @media (max-width: 599px) {
 	.kameli-header__oikea {
 		flex-direction: row-reverse;
@@ -141,6 +187,26 @@ p {
 	.kameli-header__soita {
 		display: none;
 	}
+}
+
+/* Kielenvaihto (FI / EN) ylätunnisteessa */
+.kameli-header__kieli {
+	margin: 0;
+	font-weight: 700;
+	font-size: 0.9rem;
+	letter-spacing: 0.06em;
+}
+.kameli-header__kieli a {
+	color: inherit;
+	text-decoration: none;
+	opacity: 0.8;
+}
+.kameli-header__kieli a:hover,
+.kameli-header__kieli a:focus-visible {
+	opacity: 1;
+	text-decoration: underline;
+	text-decoration-color: var(--kameli-vihrea);
+	text-underline-offset: 4px;
 }
 
 /* Hero: tumma, vasemmalle tasattu */

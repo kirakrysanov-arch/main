@@ -94,17 +94,48 @@ function kameli_audio_current_url() {
 /**
  * Lomakkeen HTML.
  */
-function kameli_audio_contact_form_shortcode() {
+function kameli_audio_contact_form_shortcode( $atts = array() ) {
+	$atts = shortcode_atts( array( 'lang' => 'fi' ), $atts, 'kameli_yhteydenotto' );
+	$en   = 'en' === $atts['lang'];
+	$t    = $en ? array(
+		'ok'      => '<strong>Thank you for your message!</strong> We will get back to you as soon as possible.',
+		'error'   => 'Sending failed. Please check that your name, email and message are filled in and try again – or call <a href="tel:+358405727838">+358 40 572 7838</a> or email <a href="mailto:juha@kameliaudio.fi">juha@kameliaudio.fi</a>.',
+		'name'    => 'Name',
+		'name_ph' => 'Your name',
+		'email'   => 'Email',
+		'email_ph'=> 'name@example.com',
+		'phone'   => 'Phone',
+		'msg'     => 'Message',
+		'msg_ph'  => 'Tell us about your event or project: date, venue, number of guests…',
+		'trap'    => 'Leave this field empty',
+		'privacy' => 'We use your details only to reply to your enquiry.',
+		'policy'  => 'Privacy policy',
+		'send'    => 'Send message',
+	) : array(
+		'ok'      => '<strong>Kiitos viestistäsi!</strong> Palaamme asiaan mahdollisimman pian.',
+		'error'   => 'Viestin lähetys ei onnistunut. Tarkista, että nimi, sähköposti ja viesti on täytetty, ja yritä uudelleen – tai soita <a href="tel:+358405727838">040 572 7838</a> tai lähetä sähköpostia <a href="mailto:juha@kameliaudio.fi">juha@kameliaudio.fi</a>.',
+		'name'    => 'Nimi',
+		'name_ph' => 'Nimesi',
+		'email'   => 'Sähköposti',
+		'email_ph'=> 'nimi@esimerkki.fi',
+		'phone'   => 'Puhelinnumero',
+		'msg'     => 'Viesti',
+		'msg_ph'  => 'Kerro projektistasi tai tapahtumastasi…',
+		'trap'    => 'Jätä tämä kenttä tyhjäksi',
+		'privacy' => 'Käytämme tietojasi vain yhteydenottoosi vastaamiseen.',
+		'policy'  => 'Tietosuojaseloste',
+		'send'    => 'Lähetä viesti',
+	);
 	$status = isset( $_GET['yhteydenotto'] ) ? sanitize_key( wp_unslash( $_GET['yhteydenotto'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 	ob_start();
 
 	if ( 'kiitos' === $status ) {
-		echo '<div class="kameli-lomake-ilmoitus kameli-lomake-ilmoitus--ok" role="status"><strong>Kiitos viestistäsi!</strong> Palaamme asiaan mahdollisimman pian.</div>';
+		echo '<div class="kameli-lomake-ilmoitus kameli-lomake-ilmoitus--ok" role="status">' . $t['ok'] . '</div>';
 		// Analytics: lomakkeen lähetys tavoitteeksi (Site Kit / GA4), jos seuranta on sivulla.
 		echo '<script>if(typeof gtag==="function"){gtag("event","generate_lead",{form_name:"yhteydenotto"});}</script>';
 	} elseif ( 'virhe' === $status ) {
-		echo '<div class="kameli-lomake-ilmoitus kameli-lomake-ilmoitus--virhe" role="alert">Viestin lähetys ei onnistunut. Tarkista, että nimi, sähköposti ja viesti on täytetty, ja yritä uudelleen – tai soita <a href="tel:+358405727838">040 572 7838</a> tai lähetä sähköpostia <a href="mailto:juha@kameliaudio.fi">juha@kameliaudio.fi</a>.</div>';
+		echo '<div class="kameli-lomake-ilmoitus kameli-lomake-ilmoitus--virhe" role="alert">' . $t['error'] . '</div>';
 	}
 
 	$privacy_url = get_privacy_policy_url();
@@ -114,33 +145,33 @@ function kameli_audio_contact_form_shortcode() {
 		<input type="hidden" name="kameli_paluu" value="<?php echo esc_url( kameli_audio_current_url() ); ?>" />
 
 		<p class="kameli-lomake__kentta">
-			<label for="kameli-nimi">Nimi <span aria-hidden="true">*</span></label>
-			<input id="kameli-nimi" type="text" name="kameli_nimi" placeholder="Nimesi" autocomplete="name" required maxlength="200" />
+			<label for="kameli-nimi"><?php echo esc_html( $t['name'] ); ?> <span aria-hidden="true">*</span></label>
+			<input id="kameli-nimi" type="text" name="kameli_nimi" placeholder="<?php echo esc_attr( $t['name_ph'] ); ?>" autocomplete="name" required maxlength="200" />
 		</p>
 		<p class="kameli-lomake__kentta">
-			<label for="kameli-sahkoposti">Sähköposti <span aria-hidden="true">*</span></label>
-			<input id="kameli-sahkoposti" type="email" name="kameli_sahkoposti" placeholder="nimi@esimerkki.fi" autocomplete="email" required maxlength="200" />
+			<label for="kameli-sahkoposti"><?php echo esc_html( $t['email'] ); ?> <span aria-hidden="true">*</span></label>
+			<input id="kameli-sahkoposti" type="email" name="kameli_sahkoposti" placeholder="<?php echo esc_attr( $t['email_ph'] ); ?>" autocomplete="email" required maxlength="200" />
 		</p>
 		<p class="kameli-lomake__kentta">
-			<label for="kameli-puhelin">Puhelinnumero</label>
+			<label for="kameli-puhelin"><?php echo esc_html( $t['phone'] ); ?></label>
 			<input id="kameli-puhelin" type="tel" name="kameli_puhelin" placeholder="+358 40 123 4567" autocomplete="tel" maxlength="50" />
 		</p>
 		<p class="kameli-lomake__kentta">
-			<label for="kameli-viesti">Viesti <span aria-hidden="true">*</span></label>
-			<textarea id="kameli-viesti" name="kameli_viesti" rows="6" placeholder="Kerro projektistasi tai tapahtumastasi…" required maxlength="5000"></textarea>
+			<label for="kameli-viesti"><?php echo esc_html( $t['msg'] ); ?> <span aria-hidden="true">*</span></label>
+			<textarea id="kameli-viesti" name="kameli_viesti" rows="6" placeholder="<?php echo esc_attr( $t['msg_ph'] ); ?>" required maxlength="5000"></textarea>
 		</p>
 		<p class="kameli-lomake__ansa" aria-hidden="true">
-			<label for="kameli-verkkosivu">Jätä tämä kenttä tyhjäksi</label>
+			<label for="kameli-verkkosivu"><?php echo esc_html( $t['trap'] ); ?></label>
 			<input id="kameli-verkkosivu" type="text" name="kameli_verkkosivu" tabindex="-1" autocomplete="off" />
 		</p>
 		<p class="kameli-lomake__huomautus">
-			Käytämme tietojasi vain yhteydenottoosi vastaamiseen.
+			<?php echo esc_html( $t['privacy'] ); ?>
 			<?php if ( $privacy_url ) : ?>
-				<a href="<?php echo esc_url( $privacy_url ); ?>">Tietosuojaseloste</a>
+				<a href="<?php echo esc_url( $privacy_url ); ?>"><?php echo esc_html( $t['policy'] ); ?></a>
 			<?php endif; ?>
 		</p>
 		<p>
-			<button type="submit" class="wp-element-button kameli-lomake__laheta">Lähetä viesti</button>
+			<button type="submit" class="wp-element-button kameli-lomake__laheta"><?php echo esc_html( $t['send'] ); ?></button>
 		</p>
 	</form>
 	<?php
