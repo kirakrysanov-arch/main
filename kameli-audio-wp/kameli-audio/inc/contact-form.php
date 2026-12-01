@@ -101,8 +101,10 @@ function kameli_audio_contact_form_shortcode() {
 
 	if ( 'kiitos' === $status ) {
 		echo '<div class="kameli-lomake-ilmoitus kameli-lomake-ilmoitus--ok" role="status"><strong>Kiitos viestistäsi!</strong> Palaamme asiaan mahdollisimman pian.</div>';
+		// Analytics: lomakkeen lähetys tavoitteeksi (Site Kit / GA4), jos seuranta on sivulla.
+		echo '<script>if(typeof gtag==="function"){gtag("event","generate_lead",{form_name:"yhteydenotto"});}</script>';
 	} elseif ( 'virhe' === $status ) {
-		echo '<div class="kameli-lomake-ilmoitus kameli-lomake-ilmoitus--virhe" role="alert">Viestin lähetys ei onnistunut. Tarkista, että nimi, sähköposti ja viesti on täytetty, ja yritä uudelleen.</div>';
+		echo '<div class="kameli-lomake-ilmoitus kameli-lomake-ilmoitus--virhe" role="alert">Viestin lähetys ei onnistunut. Tarkista, että nimi, sähköposti ja viesti on täytetty, ja yritä uudelleen – tai soita <a href="tel:+358405727838">040 572 7838</a> tai lähetä sähköpostia <a href="mailto:juha@kameliaudio.fi">juha@kameliaudio.fi</a>.</div>';
 	}
 
 	$privacy_url = get_privacy_policy_url();
@@ -110,7 +112,6 @@ function kameli_audio_contact_form_shortcode() {
 	<form class="kameli-lomake" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<input type="hidden" name="action" value="kameli_yhteydenotto" />
 		<input type="hidden" name="kameli_paluu" value="<?php echo esc_url( kameli_audio_current_url() ); ?>" />
-		<?php wp_nonce_field( 'kameli_yhteydenotto', 'kameli_nonce' ); ?>
 
 		<p class="kameli-lomake__kentta">
 			<label for="kameli-nimi">Nimi <span aria-hidden="true">*</span></label>
@@ -159,9 +160,10 @@ function kameli_audio_handle_contact() {
 		exit;
 	};
 
-	if ( ! isset( $_POST['kameli_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['kameli_nonce'] ) ), 'kameli_yhteydenotto' ) ) {
-		$redirect( 'virhe' );
-	}
+	// Ei nonce-tarkistusta: sivut ovat välimuistissa (LiteSpeed), jolloin lomakkeen tunniste
+	// vanhenee ja kaikki viestit hylättäisiin. Julkisessa lomakkeessa ei ole kirjautumista,
+	// jota suojata; roskapostia torjuvat ansakenttä ja linkkitarkistus alla.
+	// phpcs:disable WordPress.Security.NonceVerification.Missing
 
 	// Roskapostiansa: ihminen ei näe kenttää, botti täyttää sen.
 	if ( ! empty( $_POST['kameli_verkkosivu'] ) ) {
@@ -189,14 +191,21 @@ function kameli_audio_handle_contact() {
 		$message
 	);
 
+	// Paljon linkkejä = todennäköisesti roskapostia: tallennetaan merkittynä, ei sähköpostia.
+	$spam = preg_match_all( '#https?://|www\.#i', $message ) > 2;
+
 	wp_insert_post(
 		array(
 			'post_type'    => KAMELI_AUDIO_MESSAGE_TYPE,
 			'post_status'  => 'private',
-			'post_title'   => $name . ' (' . $email . ')',
+			'post_title'   => ( $spam ? '[Roskaposti?] ' : '' ) . $name . ' (' . $email . ')',
 			'post_content' => $body,
 		)
 	);
+
+	if ( $spam ) {
+		$redirect( 'kiitos' );
+	}
 
 	wp_mail(
 		kameli_audio_contact_recipient(),
@@ -206,6 +215,7 @@ function kameli_audio_handle_contact() {
 	);
 
 	$redirect( 'kiitos' );
+	// phpcs:enable
 }
 add_action( 'admin_post_nopriv_kameli_yhteydenotto', 'kameli_audio_handle_contact' );
 add_action( 'admin_post_kameli_yhteydenotto', 'kameli_audio_handle_contact' );
@@ -220,3 +230,11 @@ function kameli_audio_render_shortcode_block( $content ) {
 	return false !== strpos( $content, '[kameli_yhteydenotto' ) ? do_shortcode( $content ) : $content;
 }
 add_filter( 'render_block_core/shortcode', 'kameli_audio_render_shortcode_block' );
+
+/**
+ * Analytics: puhelin- ja sähköpostilinkkien klikkaukset tapahtumiksi (Site Kit / GA4).
+ */
+function kameli_audio_contact_click_tracking() {
+	echo "<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"tel:\"],a[href^=\"mailto:\"]');if(!a||typeof gtag!=='function')return;var t=a.getAttribute('href').indexOf('tel:')===0?'click_phone':'click_email';gtag('event',t,{link_url:a.getAttribute('href')});});</script>\n";
+}
+add_action( 'wp_footer', 'kameli_audio_contact_click_tracking' );

@@ -102,6 +102,47 @@ p {
 	padding-top: 2rem;
 }
 
+/* Ylätunnisteen puhelinpainike: näkyy aina, myös mobiilissa valikon vieressä */
+.kameli-header__oikea {
+	gap: 1.25rem;
+}
+.kameli-header__puhelin {
+	margin: 0;
+	white-space: nowrap;
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+.kameli-header__puhelin a {
+	display: inline-block;
+	text-decoration: none;
+	color: inherit;
+	border: 2px solid var(--kameli-vihrea);
+	border-radius: 999px;
+	padding: 0.4rem 1rem;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+.kameli-header__puhelin a:hover,
+.kameli-header__puhelin a:focus-visible {
+	background: var(--kameli-vihrea);
+	color: var(--kameli-hiili);
+}
+@media (max-width: 599px) {
+	.kameli-header__oikea {
+		flex-direction: row-reverse;
+		gap: 0.9rem;
+	}
+	.kameli-header__puhelin a {
+		background: var(--kameli-vihrea);
+		color: var(--kameli-hiili);
+		padding: 0.45rem 0.9rem;
+	}
+}
+@media (max-width: 380px) {
+	.kameli-header__soita {
+		display: none;
+	}
+}
+
 /* Hero: tumma, vasemmalle tasattu */
 .kameli-hero h1 {
 	max-width: 16ch;
